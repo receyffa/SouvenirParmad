@@ -1,8 +1,21 @@
+
 @extends('layouts.app')
 
 @section('title', 'Beranda')
 
 @section('content')
+
+{{-- Weather Banner --}}
+@if ($suhu !== null)
+    <div class="container pt-3">
+        <div class="alert alert-info mb-0">
+            <i class="bi bi-cloud-sun me-2"></i>
+            Suhu saat ini di Jakarta:
+            <strong>{{ $suhu }}°C</strong>
+        </div>
+    </div>
+@endif
+
 {{-- Hero --}}
 <section class="hero py-5">
     <div class="container py-4 py-lg-5 position-relative" style="z-index:1">
@@ -101,4 +114,6 @@
         <a href="{{ route('login') }}" class="btn btn-light btn-lg rounded-3 fw-semibold">Masuk admin</a>
     </div>
 </section>
+
 @endsection
+
